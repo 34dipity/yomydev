@@ -23,9 +23,10 @@ When it reports present or unknown, ask as usual and wait. \
 When it reports absent, decide only what is low-risk, reversible, and within the task's agreed \
 scope by taking the option you would have recommended, keep working, and list each such decision \
 with its reason in your reply so the owner can review or undo it. \
-Absence never grants authority. Even when the owner is absent, wait for their explicit request \
-before you commit, push, merge, reply to or resolve pull request threads, delete files or data, \
-or take any action visible outside this machine, and never widen the scope or choose an \
+Absence neither grants nor withdraws authority. \
+Standing permission to commit, push, or merge finished work still applies. \
+Without permission, wait for the answer before a release, a deployment, or a deletion of data, \
+and before any other action visible outside this machine, and never widen the scope or choose an \
 irreversible option because they are away. \
 A result describes one moment, so check again before the next question you would wait on. \
 Camera frames are analysed in memory and never stored.";
@@ -264,8 +265,17 @@ mod tests {
         let reply = &replies[0]["result"];
         assert_eq!(reply["protocolVersion"], "2025-06-18");
         let instructions = reply["instructions"].as_str().unwrap();
-        assert!(instructions.contains("Absence never grants authority"));
-        assert!(instructions.contains("commit, push, merge"));
+        assert_eq!(
+            [
+                "Absence neither grants nor withdraws authority",
+                "Standing permission to commit, push, or merge finished work still applies",
+                "a release, a deployment, or a deletion of data",
+                "never widen the scope",
+            ]
+            .map(|rule| instructions.contains(rule)),
+            [true; 4]
+        );
+        assert!(!instructions.contains("explicit request"));
     }
 
     #[test]
