@@ -269,8 +269,8 @@ mod tests {
             [
                 "Absence neither grants nor withdraws authority",
                 "Standing permission to commit, push, or merge finished work still applies",
-                "a release, a deployment, or a deletion of data",
-                "never widen the scope",
+                "Without permission, wait for the answer before a release, a deployment, or a deletion of data",
+                "and never widen the scope or choose an irreversible option",
             ]
             .map(|rule| instructions.contains(rule)),
             [true; 4]
