@@ -47,8 +47,6 @@ jobs:
           persist-credentials: false
       - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
 
-  # The one status check branch protection requires,
-  # named the same in every P4suta repository.
   required:
     name: required
     if: always()
